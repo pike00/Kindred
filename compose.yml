@@ -4,6 +4,8 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     env_file: .env
+    environment:
+      ENVIRONMENT: production
     working_dir: /app/backend
     command: ["bash", "scripts/migrate.sh"]
     networks:
@@ -24,6 +26,8 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     env_file: .env
+    environment:
+      ENVIRONMENT: production
     networks:
       - kindred-private
       - kindred-internal-crm
@@ -104,6 +108,8 @@ services:
       dockerfile: backend/Dockerfile
     command: ["arq", "app.worker.WorkerSettings"]
     env_file: .env
+    environment:
+      ENVIRONMENT: production
     networks:
       - kindred-internal-crm
     security_opt:
